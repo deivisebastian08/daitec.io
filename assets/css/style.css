@@ -1,0 +1,125 @@
+:root{
+  /* Base palette */
+  --bg:#000000;           /* black */
+  --bg-2:#14213d;         /* navy */
+  --paper:#ffffff;         /* white */
+  --ink:#14213d;           /* navy as primary text */
+  --muted:#5a6a72;         /* supporting gray */
+  --brand:#14213d;         /* brand primary */
+  --brand-2:#000000;       /* brand secondary */
+  --cta:#fca311;           /* accent orange */
+  --ring:rgba(252,163,17,.25); /* focus ring from CTA */
+  --radius:16px;
+  --maxw:1200px;
+  /* Hero theming */
+  --hero-img:url('/assets/img/hero-mineria.jpg');
+  --hero-overlay-start:rgba(0,0,0,.55);
+  --hero-overlay-end:rgba(0,0,0,.85);
+  --hero-oy:0px; /* offset for parallax */
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--ink); background:var(--paper); line-height:1.55}
+a{text-decoration:none; color:inherit}
+img{max-width:100%; display:block}
+.container{max-width:var(--maxw); margin:auto; padding:0 20px}
+
+/* Header */
+.site-header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.8); backdrop-filter:blur(8px); border-bottom:1px solid #e9eef3}
+.header-inner{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+.brand{display:flex; align-items:center; gap:10px}
+.brand-logo{width:40px; height:40px; border-radius:12px; background:#e5e5e5; display:grid; place-items:center; font-weight:800; color:var(--brand)}
+.brand-title{font-weight:900; letter-spacing:.2px}
+.navbar{display:flex; gap:22px; align-items:center}
+.nav-link{font-weight:600; color:#33434b}
+.nav-link:hover{color:var(--cta)}
+.nav-link[aria-current="page"], .nav-link.active{color:var(--cta)}
+.flag{font-size:18px}
+.burger{display:none; border:1px solid #d2dbe0; background:#fff; border-radius:10px; padding:8px}
+.mobile-panel{position:absolute; left:0; right:0; top:60px; margin:0 16px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:12px; box-shadow:0 20px 40px rgba(0,0,0,.08); opacity:0; transform:translateY(6px); pointer-events:none; transition:opacity .18s ease, transform .18s ease}
+.mobile-panel.open{opacity:1; transform:translateY(0); pointer-events:auto}
+.mobile-panel a{display:block; padding:10px 12px; border-radius:10px}
+.mobile-panel a:hover{background:#f4f8fa}
+
+@media (max-width:900px){
+  .navbar{display:none}
+  .burger{display:inline-flex}
+}
+
+/* Hero */
+.hero{position:relative; color:#fff; background:var(--bg); min-height:72vh; display:grid; place-items:center; text-align:center; overflow:hidden}
+.hero::before{content:""; position:absolute; inset:0; background:url('/assets/img/hero-mineria.jpg') center/cover no-repeat; opacity:.45; filter:grayscale(100%)}
+.hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.6))}
+.hero-inner{position:relative; padding:40px 20px}
+.hero h1{font-size:clamp(28px,5vw,54px); margin:.2em 0 .4em; line-height:1.05; font-weight:900}
+.hero p{max-width:820px; margin:0 auto 20px; font-size:clamp(14px,1.6vw,18px); color:#e5eef6}
+.cta-row{position:relative; display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:999px; font-weight:700; border:1px solid #d2dbe0; background:#fff; color:#0f1720}
+.btn:hover{box-shadow:0 0 0 4px var(--ring)}
+.btn-ghost{background:transparent; color:#fff; border-color:rgba(255,255,255,.7)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-primary{background:var(--cta); color:#000; border-color:transparent} /* better contrast on orange */
+
+/* Features under hero */
+.features-strip{position:relative; margin-top:-48px}
+.features{max-width:var(--maxw); margin:0 auto; padding:0 20px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+.feature{background:rgba(22,30,36,.85); color:#dfe9f2; padding:22px; border-radius:14px; border:1px solid rgba(255,255,255,.08); backdrop-filter:blur(4px)}
+.feature h4{margin:0 0 6px; color:#fff}
+.feature p{margin:0; color:#c9d7e2; font-size:14px}
+@media (max-width:900px){ .features{grid-template-columns:1fr} .features-strip{margin-top:-24px} }
+
+/* Sections */
+section{padding:64px 0}
+.two-col{display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center}
+.rounded{border-radius:24px}
+.alt{background:#eaf6f2}
+.lead{color:#4a5a62}
+@media (max-width:900px){ .two-col{grid-template-columns:1fr} }
+
+/* Cards & grids */
+.services{display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start}
+.service-card{background:var(--paper); border:1px solid #e6edf2; border-radius:var(--radius); padding:18px 20px; box-shadow:0 6px 20px rgba(16,22,28,.04)}
+.service-card h3{margin:0 0 8px}
+@media (max-width:900px){ .hero{min-height:66vh} }
+
+/* Accesibilidad: focus-visible */
+:focus-visible{outline:3px solid var(--ring); outline-offset:2px}
+.btn:focus-visible,.nav-link:focus-visible,.mobile-panel a:focus-visible,.scroll-down:focus-visible{box-shadow:0 0 0 4px var(--ring)}
+
+.gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.gallery img{height:220px; width:100%; object-fit:cover; border-radius:18px}
+.center{display:flex; justify-content:center}
+
+/* Team */
+.team-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:18px}
+.team-card{background:#fff; border:1px solid #e5edf2; border-radius:16px; padding:16px; text-align:center; box-shadow:0 8px 18px rgba(16,22,28,.04)}
+.team-card img{width:100%; height:160px; object-fit:cover; border-radius:12px; margin-bottom:10px}
+.team-card .name{font-weight:800}
+.team-card .role{color:#5a6a72; font-size:14px}
+@media (max-width:1100px){ .team-grid{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:700px){ .team-grid{grid-template-columns:repeat(2,1fr)} }
+
+/* Newsletter */
+.newsletter{background:var(--bg-2); color:#eaeef5; border-radius:24px; padding:28px}
+.newsletter form{display:flex; gap:10px; flex-wrap:wrap}
+.input{flex:1; min-width:240px; background:#0f1b33; border:1px solid #1e2a45; color:#e6edf7; padding:12px 14px; border-radius:12px; outline:none}
+.input::placeholder{color:#a7b4cc}
+.btn-green{background:var(--cta); color:#000; border-color:transparent}
+
+/* Footer */
+footer{background:var(--bg-2); color:#e6ecf5}
+.footer-grid{display:grid; grid-template-columns:1.1fr 1fr 1.2fr; gap:24px; padding:36px 0}
+.footer-grid h4{margin:0 0 10px}
+.socials{display:flex; gap:12px}
+.socials a{display:inline-flex; width:36px; height:36px; border-radius:999px; background:#14232c; align-items:center; justify-content:center; border:1px solid #23333d}
+.copyright{border-top:1px solid #1f2e38; padding:16px 0 30px; font-size:14px; color:#a9bac5}
+.site-url a{color:#a9e3ff}
+
+/* Utilities & helpers */
+.text-center{text-align:center}
+.mt-16{margin-top:16px}
+.mt-24{margin-top:24px}
+.section-title{margin:0 0 6px; font-size:clamp(22px,3.4vw,34px)}
+.section-subtitle{margin:0 auto 24px; color:var(--muted); max-width:760px}
+.newsletter-title{margin:0 0 8px}
+.newsletter-subtitle{margin:0 0 14px; color:#a6c8c2}
